@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Manage Notices{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h4 class="fw-bold"><i class="bi bi-broadcast"></i> Notice Management</h4>
+    <a href="{% url 'core:notice_create' %}" class="btn btn-agency"><i class="bi bi-plus-circle"></i> Create Notice</a>
+</div>
+<div class="row g-3 mb-3 text-center">
+    <div class="col-md-4"><div class="card card-stat p-3"><h3>{{ notices|length }}</h3><small class="text-muted">Total Notices</small></div></div>
+    <div class="col-md-4"><div class="card card-stat p-3"><h3 class="text-success">{{ active_count }}</h3><small class="text-muted">Active</small></div></div>
+    <div class="col-md-4"><div class="card card-stat p-3"><h3 class="text-danger">{{ urgent_count }}</h3><small class="text-muted">Urgent</small></div></div>
+</div>
+<div class="card card-stat p-0">
+<table class="table table-agency mb-0">
+    <thead><tr><th>Title</th><th>Type</th><th>Priority</th><th>Audience</th><th>Status</th><th>Actions</th></tr></thead>
+    <tbody>
+    {% for n in notices %}
+        <tr>
+            <td>{{ n.title }}</td><td>{{ n.get_notice_type_display }}</td><td>{{ n.get_priority_display }}</td>
+            <td>{{ n.get_audience_display }}</td>
+            <td>{% if n.is_active %}<span class="badge bg-success">Active</span>{% else %}<span class="badge bg-secondary">Inactive</span>{% endif %}</td>
+            <td>
+                <a href="{% url 'core:notice_update' n.pk %}" class="btn btn-sm btn-outline-warning"><i class="bi bi-pencil"></i></a>
+                <a href="{% url 'core:notice_delete' n.pk %}" class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></a>
+            </td>
+        </tr>
+    {% empty %}<tr><td colspan="6" class="text-center text-muted py-4">No notices yet.</td></tr>{% endfor %}
+    </tbody>
+</table>
+</div>
+{% endblock %}

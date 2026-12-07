@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Return Journey Export{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h4 class="fw-bold"><i class="bi bi-bus-front"></i> Return Journey Export</h4>
+    <div>
+        <a href="?export=csv" class="btn btn-agency"><i class="bi bi-file-earmark-spreadsheet"></i> Export CSV</a>
+        <a href="?export=pdf" target="_blank" class="btn btn-outline-danger"><i class="bi bi-file-earmark-pdf"></i> Export PDF</a>
+    </div>
+</div>
+<div class="row g-3 mb-3 text-center">
+    <div class="col-md-3"><div class="card card-stat p-3"><h3>{{ total_returns }}</h3><small class="text-muted">Total Returns</small></div></div>
+    <div class="col-md-3"><div class="card card-stat p-3"><h3>{{ today_returns }}</h3><small class="text-muted">Today Returns</small></div></div>
+    <div class="col-md-3"><div class="card card-stat p-3"><h3>{{ tomorrow_returns }}</h3><small class="text-muted">Tomorrow Returns</small></div></div>
+    <div class="col-md-3"><div class="card card-stat p-3"><h3>{{ next7_returns }}</h3><small class="text-muted">Next 7 Days</small></div></div>
+</div>
+<div class="card card-stat p-0">
+<div class="table-responsive">
+<table class="table table-agency mb-0">
+    <thead><tr><th>Customer</th><th>Mobile</th><th>Return From</th><th>Return Date</th><th>Travelers</th><th>Package</th><th>Created By</th></tr></thead>
+    <tbody>
+    {% for t in tickets %}
+        <tr><td>{{ t.full_name }}</td><td>{{ t.mobile_number }}</td><td>{{ t.return_from|default:"-" }}</td>
+        <td>{{ t.return_date|default:"-" }}</td><td>{{ t.total_travelers }}</td><td>{{ t.package_name|default:"-" }}</td>
+        <td>{{ t.created_by }}</td></tr>
+    {% empty %}
+        <tr><td colspan="7" class="text-center text-muted py-4">No return journeys found.</td></tr>
+    {% endfor %}
+    </tbody>
+</table>
+</div>
+</div>
+{% endblock %}

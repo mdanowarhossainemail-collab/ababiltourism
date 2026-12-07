@@ -1,0 +1,24 @@
+<html>
+<head>
+<style>
+    @page { size: A4 landscape; margin: 1cm; }
+    body { font-family: Helvetica, Arial, sans-serif; font-size: 10px; }
+    h2 { color: #0b5d3b; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { border: 1px solid #ccc; padding: 4px 6px; text-align: left; }
+    th { background: #0b5d3b; color: #fff; }
+</style>
+</head>
+<body>
+<h2>Return Journey Export</h2>
+<table>
+    <thead><tr><th>#</th><th>Customer</th><th>Mobile</th><th>Return From</th><th>Return Date</th><th>Travelers</th><th>Package</th><th>Created By</th></tr></thead>
+    <tbody>
+    {% for t in tickets %}
+        <tr><td>{{ forloop.counter }}</td><td>{{ t.full_name }}</td><td>{{ t.mobile_number }}</td><td>{{ t.return_from }}</td>
+        <td>{{ t.return_date }}</td><td>{{ t.total_travelers }}</td><td>{{ t.package_name }}</td><td>{{ t.created_by }}</td></tr>
+    {% endfor %}
+    </tbody>
+</table>
+</body>
+</html>

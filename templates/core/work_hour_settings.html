@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Work Hour Settings{% endblock %}
+{% block content %}
+<h4 class="fw-bold mb-3"><i class="bi bi-sliders"></i> Work Hour Settings</h4>
+<div class="card card-stat p-4" style="max-width:600px;">
+    <form method="post">
+        {% csrf_token %}
+        {% for field in form %}
+        <div class="mb-3"><label class="form-label">{{ field.label }}</label>{{ field }}</div>
+        {% endfor %}
+        <button type="submit" class="btn btn-agency">Save Settings</button>
+    </form>
+</div>
+{% endblock %}

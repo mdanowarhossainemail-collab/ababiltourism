@@ -1,0 +1,98 @@
+:root {
+  --agency-green: #0b5d3b;
+  --agency-green-dark: #063e27;
+  --agency-gold: #d4a537;
+  --agency-gold-light: #f0c75e;
+  --sidebar-bg: #fdf8ec;
+  --sidebar-active: #0b5d3b;
+}
+
+body {
+  background: #f4f6f5;
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+.navbar-agency {
+  background: linear-gradient(135deg, var(--agency-green), var(--agency-green-dark));
+}
+.navbar-agency .navbar-brand, .navbar-agency .nav-link {
+  color: #fff !important;
+  font-weight: 500;
+}
+.navbar-agency .nav-link.active {
+  background: rgba(255,255,255,0.15);
+  border-radius: 6px;
+}
+.badge-role-admin {
+  background: var(--agency-gold);
+  color: #1f1f1f;
+}
+
+.sidebar {
+  background: var(--sidebar-bg);
+  min-height: calc(100vh - 56px);
+  border-right: 1px solid #e5ddc4;
+  padding-top: 1rem;
+}
+.sidebar .nav-link {
+  color: #333;
+  padding: 0.55rem 1rem;
+  border-radius: 6px;
+  margin: 0 0.5rem 0.15rem 0.5rem;
+}
+.sidebar .nav-link.active, .sidebar .nav-link:hover {
+  background: var(--agency-green);
+  color: #fff;
+}
+.sidebar .nav-header {
+  text-transform: uppercase;
+  font-size: 0.72rem;
+  color: #8a8266;
+  font-weight: 700;
+  margin: 1rem 1rem 0.25rem 1rem;
+}
+
+.card-stat {
+  border: none;
+  border-radius: 10px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+}
+.card-stat .stat-icon {
+  width: 44px; height: 44px;
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.2rem;
+}
+
+.btn-agency {
+  background: var(--agency-green);
+  border-color: var(--agency-green);
+  color: #fff;
+}
+.btn-agency:hover {
+  background: var(--agency-green-dark);
+  color: #fff;
+}
+.btn-gold {
+  background: var(--agency-gold);
+  border-color: var(--agency-gold);
+  color: #1f1f1f;
+}
+
+.badge-status-pending { background: #f0ad4e; color: #402c00; }
+.badge-status-paid { background: #2f9e44; color: #fff; }
+.badge-status-cancelled { background: #d64545; color: #fff; }
+
+.table-agency thead {
+  background: #f7f4e9;
+}
+
+.login-hero {
+  background: linear-gradient(135deg, var(--agency-green), var(--agency-green-dark));
+  min-height: 100vh;
+}
+.login-card {
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+}

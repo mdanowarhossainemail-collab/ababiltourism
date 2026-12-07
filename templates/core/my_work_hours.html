@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}My Work Hours{% endblock %}
+{% block content %}
+<h4 class="fw-bold mb-3"><i class="bi bi-clock-history"></i> My Work Hours &amp; Payments</h4>
+<div class="row g-3 mb-3 text-center">
+    <div class="col-md-3"><div class="card card-stat p-3"><h3>{{ days }}</h3><small class="text-muted">Days</small></div></div>
+    <div class="col-md-3"><div class="card card-stat p-3"><h3>{{ total_hours }}</h3><small class="text-muted">Hours</small></div></div>
+    <div class="col-md-3"><div class="card card-stat p-3"><h3>{{ earned }} {{ settings_obj.currency_code }}</h3><small class="text-muted">Earned</small></div></div>
+    <div class="col-md-3"><div class="card card-stat p-3"><h3>{{ avg_per_day|floatformat:1 }}</h3><small class="text-muted">Avg/Day</small></div></div>
+</div>
+<div class="card card-stat p-0 mb-3">
+<table class="table table-agency mb-0">
+    <thead><tr><th>Date</th><th>Hours Worked</th><th>Payment</th><th>Status</th></tr></thead>
+    <tbody>
+    {% for e in entries %}
+        <tr><td>{{ e.date }}</td><td>{{ e.hours_worked }}</td><td>{{ e.payment }} {{ settings_obj.currency_code }}</td>
+        <td><span class="badge bg-{% if e.status == 'paid' %}success{% elif e.status == 'approved' %}info{% else %}warning{% endif %}">{{ e.get_status_display }}</span></td></tr>
+    {% empty %}<tr><td colspan="4" class="text-center text-muted py-4">No work hours recorded.</td></tr>{% endfor %}
+    </tbody>
+</table>
+</div>
+<div class="card card-stat p-3">
+    <h6>Payment Rules</h6>
+    <p class="mb-1">✅ {{ settings_obj.minimum_daily_hours }}+ hrs: {{ settings_obj.full_day_payment }} {{ settings_obj.currency_code }}</p>
+    <p class="mb-0">➖ Below minimum: {{ settings_obj.hourly_rate_below_minimum }} {{ settings_obj.currency_code }}/hr</p>
+</div>
+{% endblock %}

@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h4 class="fw-bold"><i class="bi bi-ticket-perforated"></i> {{ title }}</h4>
+    <a href="{% url 'tickets:list' %}" class="btn btn-outline-secondary"><i class="bi bi-arrow-left"></i> Back</a>
+</div>
+<form method="post">
+    {% csrf_token %}
+    <div class="card card-stat p-4 mb-3">
+        <h6 class="text-success"><i class="bi bi-person"></i> Customer Information</h6>
+        <div class="row g-3">
+            <div class="col-md-6"><label class="form-label">Full Name *</label>{{ form.full_name }}</div>
+            <div class="col-md-6"><label class="form-label">Nationality</label>{{ form.nationality }}</div>
+            <div class="col-md-6"><label class="form-label">Mobile Number *</label>{{ form.mobile_number }}</div>
+            <div class="col-md-6"><label class="form-label">WhatsApp Number</label>{{ form.whatsapp_number }}</div>
+            <div class="col-md-6"><label class="form-label">Document Type</label>{{ form.document_type }}</div>
+            <div class="col-md-6"><label class="form-label">Document Number</label>{{ form.document_number }}</div>
+        </div>
+    </div>
+
+    <div class="card card-stat p-4 mb-3">
+        <h6 class="text-success"><i class="bi bi-airplane"></i> Travel Details</h6>
+        <div class="row g-3">
+            <div class="col-md-4"><label class="form-label">Travel From</label>{{ form.travel_from }}</div>
+            <div class="col-md-4"><label class="form-label">Travel To</label>{{ form.travel_to }}</div>
+            <div class="col-md-4"><label class="form-label">Return From</label>{{ form.return_from }}</div>
+            <div class="col-md-6"><label class="form-label">Package Name</label>{{ form.package_name }}</div>
+            <div class="col-md-3"><label class="form-label">Journey Date *</label>{{ form.journey_date }}</div>
+            <div class="col-md-3"><label class="form-label">Journey Time</label>{{ form.journey_time }}</div>
+            <div class="col-md-3"><label class="form-label">Number of Days *</label>{{ form.number_of_days }}</div>
+            <div class="col-md-3"><label class="form-label">Return Date</label>{{ form.return_date }}</div>
+            <div class="col-md-4"><label class="form-label">Total Travelers *</label>{{ form.total_travelers }}</div>
+            <div class="col-md-4"><label class="form-label">Hotel Type</label>{{ form.hotel_type }}</div>
+            <div class="col-md-4"><label class="form-label">Pickup Point</label>{{ form.pickup_point }}</div>
+            <div class="col-md-6"><label class="form-label">Makkah Stay Details</label>{{ form.makkah_stay_details }}</div>
+            <div class="col-md-6"><label class="form-label">Madinah Stay Details</label>{{ form.madinah_stay_details }}</div>
+        </div>
+    </div>
+
+    <div class="card card-stat p-4 mb-3">
+        <h6 class="text-success"><i class="bi bi-cash"></i> Payment Information</h6>
+        <div class="row g-3">
+            <div class="col-md-4"><label class="form-label">Total Amount *</label>{{ form.total_amount }}</div>
+            <div class="col-md-4"><label class="form-label">Advance Amount</label>{{ form.advance_amount }}</div>
+            <div class="col-md-4"><label class="form-label">Payment Method</label>{{ form.payment_method }}</div>
+            <div class="col-md-6"><label class="form-label">Payment Receipt No.</label>{{ form.payment_receipt_no }}</div>
+        </div>
+    </div>
+
+    <div class="card card-stat p-4 mb-3">
+        <h6 class="text-success"><i class="bi bi-exclamation-circle"></i> Additional Information</h6>
+        <div class="row g-3">
+            <div class="col-md-6"><label class="form-label">Office Name</label>{{ form.office_name }}</div>
+            <div class="col-md-6"><label class="form-label">Ticket Status</label>{{ form.status }}</div>
+            <div class="col-12"><label class="form-label">Remarks</label>{{ form.remarks }}</div>
+        </div>
+    </div>
+
+    <div class="d-flex gap-2">
+        <button type="submit" class="btn btn-agency"><i class="bi bi-save"></i> Save Ticket</button>
+        <a href="{% url 'tickets:list' %}" class="btn btn-outline-secondary">Cancel</a>
+    </div>
+</form>
+{% endblock %}

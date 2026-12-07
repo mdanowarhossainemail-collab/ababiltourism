@@ -1,0 +1,26 @@
+<html>
+<head>
+<style>
+    @page { size: A4; margin: 1.2cm; }
+    body { font-family: Helvetica, Arial, sans-serif; font-size: 10px; color: #222; }
+    .ticket { border: 1px solid #0b5d3b; padding: 10px; margin-bottom: 14px; page-break-inside: avoid; }
+    .ticket h2 { color: #0b5d3b; font-size: 14px; margin: 0 0 4px 0; }
+    table { width: 100%; border-collapse: collapse; }
+    td { padding: 3px 5px; border: 1px solid #ddd; }
+    .label { background: #f4f6f5; font-weight: bold; width: 22%; }
+</style>
+</head>
+<body>
+{% for ticket in tickets %}
+<div class="ticket">
+    <h2>{{ ticket.ticket_id }} — {{ ticket.full_name }}</h2>
+    <table>
+        <tr><td class="label">Mobile</td><td>{{ ticket.mobile_number }}</td><td class="label">Route</td><td>{{ ticket.route_display }}</td></tr>
+        <tr><td class="label">Journey Date</td><td>{{ ticket.journey_date }}</td><td class="label">Travelers</td><td>{{ ticket.total_travelers }}</td></tr>
+        <tr><td class="label">Total</td><td>${{ ticket.total_amount }}</td><td class="label">Due</td><td>${{ ticket.due_amount }}</td></tr>
+        <tr><td class="label">Status</td><td colspan="3">{{ ticket.get_status_display }}</td></tr>
+    </table>
+</div>
+{% endfor %}
+</body>
+</html>

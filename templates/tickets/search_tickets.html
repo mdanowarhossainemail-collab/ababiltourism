@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Search Tickets{% endblock %}
+{% block content %}
+<h4 class="fw-bold mb-3"><i class="bi bi-search"></i> Search My Tickets</h4>
+<div class="row">
+    <div class="col-md-4">
+        <form method="get" class="card card-stat p-3">
+            <label class="form-label">Search Query</label>
+            <input type="text" name="q" value="{{ query }}" class="form-control mb-2" placeholder="Enter search terms...">
+            <label class="form-label">Search In</label>
+            <select name="field" class="form-control mb-3">
+                <option value="all" {% if field == "all" %}selected{% endif %}>All Fields</option>
+                <option value="customer" {% if field == "customer" %}selected{% endif %}>Customer Name</option>
+                <option value="mobile" {% if field == "mobile" %}selected{% endif %}>Mobile Number</option>
+                <option value="ticket_id" {% if field == "ticket_id" %}selected{% endif %}>Ticket ID</option>
+                <option value="route" {% if field == "route" %}selected{% endif %}>Route</option>
+            </select>
+            <button class="btn btn-agency"><i class="bi bi-search"></i> Search</button>
+        </form>
+    </div>
+    <div class="col-md-8">
+        {% if results is not None %}
+        <div class="card card-stat p-0">
+        <table class="table table-agency mb-0">
+            <thead><tr><th>Ticket ID</th><th>Customer</th><th>Mobile</th><th>Route</th><th>Amount</th><th></th></tr></thead>
+            <tbody>
+            {% for t in results %}
+                <tr><td>{{ t.ticket_id }}</td><td>{{ t.full_name }}</td><td>{{ t.mobile_number }}</td><td>{{ t.route_display }}</td><td>${{ t.total_amount }}</td>
+                <td><a href="{% url 'tickets:detail' t.pk %}" class="btn btn-sm btn-outline-secondary">View</a></td></tr>
+            {% empty %}
+                <tr><td colspan="6" class="text-center text-muted py-3">No matches found.</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+        </div>
+        {% else %}
+        <div class="card card-stat p-5 text-center text-muted">
+            <i class="bi bi-search fs-1"></i>
+            <h5 class="mt-2">Search Your Tickets</h5>
+            <p>Search through all tickets by customer name, ticket ID, mobile number, and more.</p>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

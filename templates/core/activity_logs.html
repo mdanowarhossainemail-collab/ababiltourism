@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Activity Logs{% endblock %}
+{% block content %}
+<div class="row">
+<div class="col-md-9">
+<h4 class="fw-bold mb-3"><i class="bi bi-journal-text"></i> Activity Logs</h4>
+<form method="get" class="card card-stat p-3 mb-3">
+    <div class="row g-2">
+        <div class="col-md-3"><input type="text" name="user" placeholder="Filter by user" class="form-control" value="{{ request.GET.user }}"></div>
+        <div class="col-md-3"><input type="text" name="action" placeholder="Filter by action" class="form-control" value="{{ request.GET.action }}"></div>
+        <div class="col-md-3"><input type="date" name="date" class="form-control" value="{{ request.GET.date }}"></div>
+        <div class="col-md-3"><button class="btn btn-agency w-100">Filter</button></div>
+    </div>
+</form>
+<div class="card card-stat p-0">
+<table class="table table-agency mb-0">
+    <thead><tr><th>Timestamp</th><th>User</th><th>Action</th><th>Details</th><th>IP Address</th></tr></thead>
+    <tbody>
+    {% for log in logs %}
+        <tr><td>{{ log.timestamp|date:"M d, Y H:i" }}</td><td><span class="badge bg-secondary">{{ log.user }}</span></td>
+        <td><span class="badge bg-info text-dark">{{ log.action }}</span></td><td>{{ log.details }}</td><td>{{ log.ip_address|default:"-" }}</td></tr>
+    {% empty %}<tr><td colspan="5" class="text-center text-muted py-4">No activity recorded yet.</td></tr>{% endfor %}
+    </tbody>
+</table>
+</div>
+</div>
+<div class="col-md-3">
+    <div class="card card-stat p-3">
+        <h6>Top Actions (30 Days)</h6>
+        {% for a in top_actions %}
+        <div class="d-flex justify-content-between border-bottom py-1"><span>{{ a.action }}</span><span class="badge bg-secondary">{{ a.count }}</span></div>
+        {% empty %}<p class="text-muted">No data</p>{% endfor %}
+    </div>
+</div>
+</div>
+{% endblock %}

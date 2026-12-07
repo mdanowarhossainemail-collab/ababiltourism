@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}{{ ticket.ticket_id }}{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h4 class="fw-bold"><i class="bi bi-ticket-perforated"></i> {{ ticket.ticket_id }}</h4>
+    <div>
+        <a href="{% url 'tickets:pdf' ticket.pk %}" target="_blank" class="btn btn-outline-primary"><i class="bi bi-printer"></i> Print PDF</a>
+        <a href="{% url 'tickets:update' ticket.pk %}" class="btn btn-warning"><i class="bi bi-pencil"></i> Edit</a>
+        <a href="{% url 'tickets:list' %}" class="btn btn-outline-secondary"><i class="bi bi-arrow-left"></i> Back</a>
+    </div>
+</div>
+<div class="row g-3">
+    <div class="col-md-8">
+        <div class="card card-stat p-4 mb-3">
+            <h6 class="text-success">Customer Information</h6>
+            <table class="table table-borderless mb-0">
+                <tr><th style="width:200px;">Full Name</th><td>{{ ticket.full_name }}</td></tr>
+                <tr><th>Nationality</th><td>{{ ticket.nationality|default:"-" }}</td></tr>
+                <tr><th>Mobile</th><td>{{ ticket.mobile_number }}</td></tr>
+                <tr><th>WhatsApp</th><td>{{ ticket.whatsapp_number|default:"-" }}</td></tr>
+                <tr><th>Document</th><td>{{ ticket.get_document_type_display|default:"-" }} {{ ticket.document_number }}</td></tr>
+            </table>
+        </div>
+        <div class="card card-stat p-4 mb-3">
+            <h6 class="text-success">Travel Details</h6>
+            <table class="table table-borderless mb-0">
+                <tr><th style="width:200px;">Route</th><td>{{ ticket.route_display }}</td></tr>
+                <tr><th>Return From</th><td>{{ ticket.return_from|default:"-" }}</td></tr>
+                <tr><th>Package</th><td>{{ ticket.package_name|default:"-" }}</td></tr>
+                <tr><th>Journey Date</th><td>{{ ticket.journey_date }} {{ ticket.journey_time }}</td></tr>
+                <tr><th>Duration</th><td>{{ ticket.number_of_days }} day(s)</td></tr>
+                <tr><th>Return Date</th><td>{{ ticket.return_date|default:"-" }}</td></tr>
+                <tr><th>Travelers</th><td>{{ ticket.total_travelers }}</td></tr>
+                <tr><th>Hotel</th><td>{{ ticket.get_hotel_type_display|default:"-" }}</td></tr>
+                <tr><th>Makkah Stay</th><td>{{ ticket.makkah_stay_details|default:"-" }}</td></tr>
+                <tr><th>Madinah Stay</th><td>{{ ticket.madinah_stay_details|default:"-" }}</td></tr>
+            </table>
+        </div>
+        {% if ticket.remarks %}
+        <div class="card card-stat p-4"><h6 class="text-success">Remarks</h6><p class="mb-0">{{ ticket.remarks }}</p></div>
+        {% endif %}
+    </div>
+    <div class="col-md-4">
+        <div class="card card-stat p-4">
+            <h6 class="text-success">Payment Summary</h6>
+            <h3 class="fw-bold">${{ ticket.total_amount }}</h3>
+            <div class="d-flex justify-content-between"><span>Advance</span><strong>${{ ticket.advance_amount }}</strong></div>
+            <div class="d-flex justify-content-between"><span>Due</span><strong class="text-danger">${{ ticket.due_amount }}</strong></div>
+            <hr>
+            <div class="d-flex justify-content-between"><span>Method</span><span>{{ ticket.get_payment_method_display }}</span></div>
+            <div class="d-flex justify-content-between"><span>Status</span><span class="badge badge-status-{{ ticket.status }}">{{ ticket.get_status_display }}</span></div>
+            <hr>
+            <small class="text-muted">Created by {{ ticket.created_by }}<br>{{ ticket.created_at }}</small>
+        </div>
+    </div>
+</div>
+{% endblock %}

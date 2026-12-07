@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% block title %}Dashboard - {{ AGENCY_SHORT_NAME }}{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+        <h4 class="fw-bold mb-0">Good day, {{ user.username }}!</h4>
+        <small class="text-muted">Here's what's happening today.</small>
+    </div>
+    <a href="{% url 'tickets:create' %}" class="btn btn-agency"><i class="bi bi-plus-circle"></i> New Ticket</a>
+</div>
+
+{% if dashboard_notices %}
+{% for n in dashboard_notices %}
+<div class="alert alert-warning"><i class="bi bi-info-circle"></i> <strong>{{ n.title }}</strong> — {{ n.content|truncatewords:20 }}</div>
+{% endfor %}
+{% endif %}
+
+<div class="row g-3 mb-4">
+    <div class="col-md-3"><div class="card card-stat p-3"><div class="d-flex justify-content-between"><div><small class="text-muted">TOTAL TICKETS</small><h3>{{ total_tickets }}</h3><small class="text-muted">Today: {{ today_tickets_count }}</small></div><div class="stat-icon" style="background:#e8f5ec;color:#0b5d3b;"><i class="bi bi-ticket-perforated"></i></div></div></div></div>
+    <div class="col-md-3"><div class="card card-stat p-3"><div class="d-flex justify-content-between"><div><small class="text-muted">CONFIRMED</small><h3>{{ confirmed }}</h3><small class="text-muted">Rate: {{ confirm_rate }}%</small></div><div class="stat-icon" style="background:#e6f4ea;color:#2f9e44;"><i class="bi bi-check-circle"></i></div></div></div></div>
+    <div class="col-md-3"><div class="card card-stat p-3"><div class="d-flex justify-content-between"><div><small class="text-muted">TOTAL REVENUE</small><h3>${{ total_revenue|floatformat:0 }}</h3><small class="text-muted">Collected: ${{ collected|floatformat:0 }}</small></div><div class="stat-icon" style="background:#eaf1fb;color:#2266cc;"><i class="bi bi-cash-stack"></i></div></div></div></div>
+    <div class="col-md-3"><div class="card card-stat p-3"><div class="d-flex justify-content-between"><div><small class="text-muted">PENDING</small><h3>{{ pending }}</h3><small class="text-muted">Due: ${{ due_total|floatformat:0 }}</small></div><div class="stat-icon" style="background:#fdf1e0;color:#d4a537;"><i class="bi bi-hourglass-split"></i></div></div></div></div>
+</div>
+
+<div class="row g-3 mb-4 text-center">
+    <div class="col-md-3"><a href="{% url 'tickets:create' %}" class="text-decoration-none"><div class="card card-stat p-3"><i class="bi bi-plus-circle fs-3 text-success"></i><div class="fw-semibold mt-1">Create Ticket</div><small class="text-muted">Book a new Hajj/Umrah ticket</small></div></a></div>
+    <div class="col-md-3"><a href="{% url 'tickets:list' %}" class="text-decoration-none"><div class="card card-stat p-3"><i class="bi bi-list-ul fs-3 text-primary"></i><div class="fw-semibold mt-1">All Tickets</div><small class="text-muted">View and manage all tickets</small></div></a></div>
+    <div class="col-md-3"><a href="{% url 'tickets:search' %}" class="text-decoration-none"><div class="card card-stat p-3"><i class="bi bi-search fs-3 text-warning"></i><div class="fw-semibold mt-1">Search</div><small class="text-muted">Find specific tickets</small></div></a></div>
+    <div class="col-md-3"><a href="{% url 'core:statistics' %}" class="text-decoration-none"><div class="card card-stat p-3"><i class="bi bi-graph-up fs-3 text-info"></i><div class="fw-semibold mt-1">Reports</div><small class="text-muted">View analytics &amp; reports</small></div></a></div>
+</div>
+
+<div class="row g-3">
+    <div class="col-md-6">
+        <div class="card card-stat p-3">
+            <h6><i class="bi bi-calendar-check"></i> Today's Tickets ({{ todays_tickets|length }})</h6>
+            {% for t in todays_tickets %}
+            <div class="d-flex justify-content-between border-bottom py-2">
+                <div><strong>{{ t.full_name }}</strong><br><small class="text-muted">{{ t.ticket_id }}</small></div>
+                <div class="text-end">${{ t.total_amount }}<br><small class="badge badge-status-{{ t.status }}">{{ t.get_status_display }}</small></div>
+            </div>
+            {% empty %}
+            <p class="text-muted text-center py-4 mb-0">No tickets created today.</p>
+            {% endfor %}
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card card-stat p-3">
+            <h6><i class="bi bi-airplane"></i> Upcoming Journeys ({{ upcoming|length }})</h6>
+            {% for t in upcoming %}
+            <div class="d-flex justify-content-between border-bottom py-2">
+                <div><strong>{{ t.full_name }}</strong><br><small class="text-muted">{{ t.journey_date }} · {{ t.route_display }}</small></div>
+                <div class="text-end">${{ t.total_amount }}</div>
+            </div>
+            {% empty %}
+            <p class="text-muted text-center py-4 mb-0">No upcoming journeys in the next 7 days.</p>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+<div class="card card-stat p-3 mt-3">
+    <div class="d-flex justify-content-between align-items-center mb-2">
+        <h6 class="mb-0"><i class="bi bi-clock-history"></i> Recent Tickets</h6>
+        <a href="{% url 'tickets:list' %}" class="btn btn-sm btn-outline-secondary">View All</a>
+    </div>
+    <div class="table-responsive">
+        <table class="table table-agency table-hover align-middle">
+            <thead><tr><th>Ticket ID</th><th>Customer</th><th>Journey</th><th>Route</th><th>Amount</th><th>Status</th></tr></thead>
+            <tbody>
+            {% for t in recent_tickets %}
+                <tr>
+                    <td><a href="{% url 'tickets:detail' t.pk %}">{{ t.ticket_id }}</a></td>
+                    <td>{{ t.full_name }}</td>
+                    <td>{{ t.journey_date }}</td>
+                    <td>{{ t.route_display }}</td>
+                    <td>${{ t.total_amount }}</td>
+                    <td><span class="badge badge-status-{{ t.status }}">{{ t.get_status_display }}</span></td>
+                </tr>
+            {% empty %}
+                <tr><td colspan="6" class="text-center text-muted">No tickets yet.</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

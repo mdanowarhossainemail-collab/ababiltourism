@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard{% endblock %}
+{% block content %}
+<h4 class="fw-bold mb-3"><i class="bi bi-graph-up"></i> Admin Dashboard</h4>
+<div class="row g-3 mb-3">
+    <div class="col-md-3"><div class="card card-stat p-3"><small class="text-muted">TOTAL USERS</small><h3>{{ total_users }}</h3><small class="text-success">{{ active_users }} active</small></div></div>
+    <div class="col-md-3"><div class="card card-stat p-3"><small class="text-muted">TOTAL TICKETS</small><h3>{{ total_tickets }}</h3></div></div>
+    <div class="col-md-3"><div class="card card-stat p-3"><small class="text-muted">TOTAL REVENUE</small><h3>${{ total_revenue|floatformat:0 }}</h3></div></div>
+    <div class="col-md-3"><div class="card card-stat p-3"><small class="text-muted">OUTSTANDING DUES</small><h3 class="text-warning">${{ due_total|floatformat:0 }}</h3></div></div>
+</div>
+<div class="row g-3 mb-3 text-center">
+    <div class="col-md-3"><div class="card card-stat p-3"><h4 class="text-success">{{ status_counts.paid }}</h4><small>Paid</small></div></div>
+    <div class="col-md-3"><div class="card card-stat p-3"><h4 class="text-warning">{{ status_counts.pending }}</h4><small>Pending</small></div></div>
+    <div class="col-md-3"><div class="card card-stat p-3"><h4 class="text-danger">{{ status_counts.cancelled }}</h4><small>Cancelled</small></div></div>
+</div>
+<div class="row g-3">
+    <div class="col-md-7">
+        <div class="card card-stat p-3">
+            <h6>Revenue Overview (Last 6 Months)</h6>
+            <canvas id="revenueChart" height="140"></canvas>
+        </div>
+    </div>
+    <div class="col-md-5">
+        <div class="card card-stat p-3">
+            <h6>Top Performers</h6>
+            {% for p in top_performers %}
+            <div class="d-flex justify-content-between border-bottom py-2">
+                <span>{{ p.created_by__username|default:"Unassigned" }} — {{ p.count }} tickets</span>
+                <strong>${{ p.revenue|floatformat:0 }}</strong>
+            </div>
+            {% empty %}<p class="text-muted">No data yet.</p>{% endfor %}
+        </div>
+    </div>
+</div>
+<div class="row g-3 mt-1">
+    <div class="col-md-7">
+        <div class="card card-stat p-3">
+            <h6>Tickets Needing Attention</h6>
+            <table class="table table-sm mb-0">
+            <thead><tr><th>Ticket ID</th><th>Customer</th><th>Journey</th><th>Due</th></tr></thead>
+            <tbody>
+            {% for t in pending_tickets %}
+                <tr><td>{{ t.ticket_id }}</td><td>{{ t.full_name }}</td><td>{{ t.journey_date }}</td><td>${{ t.due_amount }}</td></tr>
+            {% empty %}<tr><td colspan="4" class="text-muted text-center">Nothing pending.</td></tr>{% endfor %}
+            </tbody>
+            </table>
+        </div>
+    </div>
+    <div class="col-md-5">
+        <div class="card card-stat p-3">
+            <h6>Recent Activity</h6>
+            {% for log in recent_activity %}
+            <div class="border-bottom py-1"><small>{{ log.user }} — {{ log.action }}<br><span class="text-muted">{{ log.timestamp }}</span></small></div>
+            {% empty %}<p class="text-muted">No activity yet.</p>{% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}
+{% block extra_js %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<script>
+const data = {{ revenue_by_month|safe }};
+new Chart(document.getElementById('revenueChart'), {
+    type: 'bar',
+    data: {
+        labels: data.map(d => d.label),
+        datasets: [
+            {label: 'Revenue', data: data.map(d => d.revenue), backgroundColor: '#0b5d3b'},
+            {label: 'Advance', data: data.map(d => d.advance), backgroundColor: '#d4a537'}
+        ]
+    },
+    options: {responsive: true}
+});
+</script>
+{% endblock %}

@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Work Hour Management{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h4 class="fw-bold"><i class="bi bi-person-workspace"></i> Work Hours Management</h4>
+    <a href="{% url 'core:work_hour_settings' %}" class="btn btn-outline-secondary"><i class="bi bi-gear"></i> Settings</a>
+</div>
+<div class="row g-3 mb-3 text-center">
+    <div class="col-md-3"><div class="card card-stat p-3"><h6>Minimum Daily Hours</h6><h3>{{ settings_obj.minimum_daily_hours }}</h3></div></div>
+    <div class="col-md-3"><div class="card card-stat p-3"><h6>Full Day Payment</h6><h3>{{ settings_obj.full_day_payment }} {{ settings_obj.currency_code }}</h3></div></div>
+    <div class="col-md-3"><div class="card card-stat p-3"><h6>Hourly Rate</h6><h3>{{ settings_obj.hourly_rate_below_minimum }}</h3></div></div>
+    <div class="col-md-3"><div class="card card-stat p-3"><h6>Monthly Full Payment</h6><h3>{{ settings_obj.monthly_full_payment }}</h3></div></div>
+</div>
+<div class="card card-stat p-3 mb-3">
+    <h6>Log Work Hours</h6>
+    <form method="post" class="row g-2">
+        {% csrf_token %}
+        <div class="col-md-3">{{ form.user }}</div>
+        <div class="col-md-2">{{ form.date }}</div>
+        <div class="col-md-2">{{ form.start_time }}</div>
+        <div class="col-md-2">{{ form.end_time }}</div>
+        <div class="col-md-1">{{ form.hours_worked }}</div>
+        <div class="col-md-2"><button class="btn btn-agency w-100">Log Hours</button></div>
+    </form>
+</div>
+<div class="card card-stat p-0">
+<table class="table table-agency mb-0">
+    <thead><tr><th>Date</th><th>User</th><th>Hours</th><th>Payment</th><th>Status</th><th>Logged By</th></tr></thead>
+    <tbody>
+    {% for e in entries %}
+        <tr><td>{{ e.date }}</td><td>{{ e.user }}</td><td>{{ e.hours_worked }}</td><td>{{ e.payment }}</td>
+        <td>{{ e.get_status_display }}</td><td>{{ e.logged_by|default:"-" }}</td></tr>
+    {% empty %}<tr><td colspan="6" class="text-center text-muted py-4">No work hour entries found.</td></tr>{% endfor %}
+    </tbody>
+</table>
+</div>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Work Hour Reports{% endblock %}
+{% block content %}
+<h4 class="fw-bold mb-3"><i class="bi bi-file-earmark-bar-graph"></i> Work Hour Reports &amp; Analytics</h4>
+<div class="row g-3 mb-3 text-center">
+    <div class="col-md-3"><div class="card card-stat p-3"><h3>{{ active_users }}</h3><small class="text-muted">Active Users</small></div></div>
+    <div class="col-md-3"><div class="card card-stat p-3"><h3>{{ total_hours }}</h3><small class="text-muted">Total Hours</small></div></div>
+    <div class="col-md-3"><div class="card card-stat p-3"><h3>{{ total_entries }}</h3><small class="text-muted">Total Entries</small></div></div>
+    <div class="col-md-3"><div class="card card-stat p-3"><h3>{{ total_payment }} {{ settings_obj.currency_code }}</h3><small class="text-muted">Total Payment</small></div></div>
+</div>
+<div class="card card-stat p-0">
+<table class="table table-agency mb-0">
+    <thead><tr><th>#</th><th>User</th><th>Hours</th><th>Entries</th><th>Payment</th></tr></thead>
+    <tbody>
+    {% for p in top_performers %}
+        <tr><td>{{ forloop.counter }}</td><td>{{ p.user__username }}</td><td>{{ p.hours }}</td><td>{{ p.entries_count }}</td><td>{{ p.payment }}</td></tr>
+    {% empty %}<tr><td colspan="5" class="text-center text-muted py-4">No data available.</td></tr>{% endfor %}
+    </tbody>
+</table>
+</div>
+{% endblock %}

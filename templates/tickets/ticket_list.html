@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}All Tickets{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h4 class="fw-bold"><i class="bi bi-list-ul"></i> All Tickets</h4>
+    <a href="{% url 'tickets:create' %}" class="btn btn-agency"><i class="bi bi-plus-circle"></i> New Ticket</a>
+</div>
+<form method="get" class="card card-stat p-3 mb-3">
+    <div class="row g-2">
+        <div class="col-md-3">{{ form.ticket_id }}</div>
+        <div class="col-md-3">{{ form.customer_name }}</div>
+        <div class="col-md-2">{{ form.mobile_number }}</div>
+        <div class="col-md-2">{{ form.status }}</div>
+        <div class="col-md-1"><button class="btn btn-agency w-100"><i class="bi bi-search"></i></button></div>
+        <div class="col-md-1"><a href="{% url 'tickets:list' %}" class="btn btn-outline-secondary w-100"><i class="bi bi-arrow-clockwise"></i></a></div>
+    </div>
+</form>
+<p class="text-muted">Showing {{ tickets|length }} of {{ total_count }} tickets</p>
+<div class="card card-stat p-0">
+<div class="table-responsive">
+<table class="table table-agency table-hover mb-0 align-middle">
+    <thead><tr><th>Ticket ID</th><th>Customer</th><th>Mobile</th><th>Journey</th><th>Route</th><th>Amount</th><th>Due</th><th>Status</th><th>Actions</th></tr></thead>
+    <tbody>
+    {% for t in tickets %}
+        <tr>
+            <td><strong>{{ t.ticket_id }}</strong></td>
+            <td>{{ t.full_name }}<br><small class="text-muted">{{ t.nationality }}</small></td>
+            <td>{{ t.mobile_number }}</td>
+            <td>{{ t.journey_date }}</td>
+            <td>{{ t.route_display }}</td>
+            <td>${{ t.total_amount }}</td>
+            <td>${{ t.due_amount }}</td>
+            <td><span class="badge badge-status-{{ t.status }}">{{ t.get_status_display }}</span></td>
+            <td>
+                <a href="{% url 'tickets:detail' t.pk %}" class="btn btn-sm btn-outline-secondary"><i class="bi bi-eye"></i></a>
+                <a href="{% url 'tickets:update' t.pk %}" class="btn btn-sm btn-outline-warning"><i class="bi bi-pencil"></i></a>
+                <a href="{% url 'tickets:pdf' t.pk %}" target="_blank" class="btn btn-sm btn-outline-primary"><i class="bi bi-printer"></i></a>
+                <a href="{% url 'tickets:delete' t.pk %}" class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></a>
+            </td>
+        </tr>
+    {% empty %}
+        <tr><td colspan="9" class="text-center text-muted py-4">No tickets found.</td></tr>
+    {% endfor %}
+    </tbody>
+</table>
+</div>
+</div>
+{% endblock %}

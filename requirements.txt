@@ -1,0 +1,8 @@
+arabic-reshaper==3.0.1
+Django==6.1.1
+django-widget-tweaks==1.5.1
+html5lib==1.1
+pillow==12.3.0
+pypdf==6.18.0
+reportlab==5.0.1
+xhtml2pdf==0.2.18

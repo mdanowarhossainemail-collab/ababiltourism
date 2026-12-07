@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Print Queue{% endblock %}
+{% block content %}
+<h4 class="fw-bold mb-3"><i class="bi bi-printer"></i> Print Queue</h4>
+<div class="row g-3 mb-3 text-center">
+    <div class="col-md-4"><div class="card card-stat p-3"><h3>{{ total }}</h3><small class="text-muted">Total Tickets</small></div></div>
+    <div class="col-md-4"><div class="card card-stat p-3"><h3 class="text-success">{{ paid }}</h3><small class="text-muted">Ready (Paid)</small></div></div>
+    <div class="col-md-4"><div class="card card-stat p-3"><h3 class="text-warning">{{ pending }}</h3><small class="text-muted">Pending Payment</small></div></div>
+</div>
+<div class="mb-3">
+    <a href="?filter=ready" class="btn btn-outline-success btn-sm">Ready Only</a>
+    <a href="?filter=urgent" class="btn btn-outline-danger btn-sm">Urgent Only (next 3 days)</a>
+    <a href="{% url 'tickets:print_queue' %}" class="btn btn-outline-secondary btn-sm">Clear Filters</a>
+</div>
+<form method="get" action="{% url 'tickets:bulk_pdf' %}" target="_blank">
+<div class="card card-stat p-0">
+<table class="table table-agency mb-0 align-middle">
+    <thead><tr><th></th><th>Ticket ID</th><th>Customer</th><th>Journey</th><th>Route</th><th>Status</th><th>Action</th></tr></thead>
+    <tbody>
+    {% for t in tickets %}
+        <tr>
+            <td><input type="checkbox" name="ids" value="{{ t.pk }}"></td>
+            <td>{{ t.ticket_id }}</td><td>{{ t.full_name }}</td><td>{{ t.journey_date }}</td><td>{{ t.route_display }}</td>
+            <td><span class="badge badge-status-{{ t.status }}">{{ t.get_status_display }}</span></td>
+            <td><a href="{% url 'tickets:pdf' t.pk %}" target="_blank" class="btn btn-sm btn-outline-primary"><i class="bi bi-printer"></i></a></td>
+        </tr>
+    {% empty %}
+        <tr><td colspan="7" class="text-center text-muted py-4">No tickets in queue.</td></tr>
+    {% endfor %}
+    </tbody>
+</table>
+</div>
+<button type="submit" class="btn btn-agency mt-3"><i class="bi bi-printer"></i> Print Selected</button>
+</form>
+{% endblock %}
